@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bharat Wood Corporation | Premium Plywood & Interior Solutions</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- QR Code Generator & Scanner Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+    <style>
+        /* ==========================================
+           1. CORE & VARS
+        ========================================== */
+        :root {
+            --bg-dark: #080705;
+            --bg-card: rgba(20, 17, 15, 0.65);
+            --bg-card-hover: rgba(32, 27, 24, 0.85);
+            --gold-light: #fbe6ad;
+            --gold-primary: #d4af37;
+            --gold-dark: #aa7c11;
+            --gold-gradient: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+            --wood-accent: #3d2314;
+            --text-main: #f0f0f0;
+            --text-muted: #a0a0a0;
+            --glass-border: rgba(212, 175, 55, 0.25);
+            --glass-border-light: rgba(255, 255, 255, 0.08);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 10px;
+            --font-heading: 'Cinzel', serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Ambient Wood Texture + Particle Background */
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 50% 0%, rgba(61, 35, 20, 0.4) 0%, transparent 70%),
+                radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                repeating-linear-gradient(45deg, rgba(0,0,0,0.02) 0px, rgba(0,0,0,0.02) 2px, transparent 2px, transparent 4px),
+                linear-gradient(to bottom, #080705, #0d0a07, #080705);
+            z-index: -2;
+        }
+
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Typography & Utilities */
+        .gold-text {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .gold-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .gold-shine::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                60deg,
+                transparent 30%,
+                rgba(255, 255, 255, 0.2) 50%,
+                transparent 70%
+            );
+            transform: rotate(30deg);
+            animation: shine 6s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(30deg); }
+            20% { transform: translateX(100%) rotate(30deg); }
+            100% { transform: translateX(100%) rotate(30deg); }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 540px;
+            margin: 0 auto;
+            padding: 20px 16px 80px 16px;
+        }
+
+        /* ==========================================
+           2. GLASS COMPONENTS & CARDS
+        ========================================== */
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border-light);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--glass-border), transparent);
+        }
+
+        .glass-card:hover {
+            border-color: var(--glass-border);
+            transform: translateY(-2px);
+            box-shadow: 0 25px 50px rgba(212, 175, 55, 0.08);
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: var(--gold-primary);
+            font-size: 1.1rem;
+        }
+
+        /* ==========================================
+           3. HERO & PROFILE HEADER
+        ========================================== */
+        .hero-header {
+            text-align: center;
+            padding: 30px 20px 20px 20px;
+        }
+
+        .logo-wrapper {
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 20px auto;
+            border-radius: 50%;
+            padding: 3px;
+            background: var(--gold-gradient);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.25);
+            position: relative;
+            animation: pulse-border 4s infinite alternate;
+        }
+
+        @keyframes pulse-border {
+            0% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.2); }
+            100% { box-shadow: 0 0 35px rgba(212, 175, 55, 0.5); }
+        }
+
+        .logo-inner {
+            width: 100%;
+            height: 100%;
+            background: #0d0a07;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .logo-inner i {
+            font-size: 2.8rem;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-title {
+            font-family: var(--font-heading);
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            line-height: 1.2;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .brand-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .owner-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .owner-badge span {
+            color: var(--text-muted);
+            font-weight: 400;
+            font-size: 0.8rem;
+        }
+
+        /* ==========================================
+           4. ACTION BUTTONS
+        ========================================== */
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .btn-action {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            border: 1px solid var(--glass-border-light);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-main);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .btn-action i {
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .btn-action.primary {
+            background: var(--gold-gradient);
+            color: #000;
+            font-weight: 700;
+            border: none;
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.25);
+        }
+
+        .btn-action.primary:hover {
+            box-shadow: 0 12px 28px rgba(212, 175, 55, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-action.secondary:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--glass-border);
+            color: var(--gold-light);
+            transform: translateY(-2px);
+        }
+
+        .btn-action:hover i {
+            transform: scale(1.15);
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        /* ==========================================
+           5. CONTACT DETAILS LIST
+        ========================================== */
+        .info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            text-decoration: none;
+            color: var(--text-main);
+            padding: 10px;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+        }
+
+        .info-item:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-primary);
+            flex-shrink: 0;
+            font-size: 0.95rem;
+        }
+
+        .info-content small {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 2px;
+        }
+
+        .info-content p {
+            font-size: 0.9rem;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        /* ==========================================
+           6. PRODUCT GALLERY
+        ========================================== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            height: 140px;
+            border: 1px solid var(--glass-border-light);
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(8, 7, 5, 0.95) 0%, transparent 70%);
+            display: flex;
+            align-items: flex-end;
+            padding: 10px;
+            transition: var(--transition);
+        }
+
+        .gallery-overlay span {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-main);
+            letter-spacing: 0.5px;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            background: linear-gradient(to top, rgba(8, 7, 5, 0.95) 0%, rgba(212, 175, 55, 0.2) 100%);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background: rgba(0,0,0,0.92);
+            backdrop-filter: blur(10px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal img {
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--glass-border);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: var(--gold-primary);
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        /* ==========================================
+           7. WHY CHOOSE US
+        ========================================== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .feature-card {
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border-light);
+            border-radius: var(--radius-md);
+            text-align: center;
+        }
+
+        .feature-card i {
+            font-size: 1.5rem;
+            color: var(--gold-primary);
+            margin-bottom: 8px;
+        }
+
+        .feature-card h4 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .feature-card p {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================
+           8. REVIEWS
+        ========================================== */
+        .review-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border-light);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .review-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .reviewer-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .stars {
+            color: var(--gold-primary);
+            font-size: 0.75rem;
+        }
+
+        .review-text {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* ==========================================
+           9. QR CODE & SCANNER SECTION
+        ========================================== */
+        .qr-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px 0;
+        }
+
+        .qr-box {
+            padding: 12px;
+            background: #ffffff;
+            border-radius: var(--radius-md);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.2);
+            margin-bottom: 12px;
+        }
+
+        .qr-box img {
+            display: block;
+        }
+
+        .qr-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        /* QR Scanner Modal / Interface */
+        #scannerModal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(8, 7, 5, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 20px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scanner-card {
+            width: 100%;
+            max-width: 420px;
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        #qr-reader {
+            width: 100%;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--glass-border-light);
+            background: #000;
+            margin-top: 15px;
+        }
+
+        #scan-result {
+            margin-top: 15px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border-light);
+            border-radius: var(--radius-sm);
+            word-break: break-all;
+            font-size: 0.85rem;
+            display: none;
+        }
+
+        .scanner-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        /* ==========================================
+           10. MAP & FOOTER
+        ========================================== */
+        .map-container {
+            width: 100%;
+            height: 200px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--glass-border-light);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            filter: grayscale(0.8) invert(0.92) contrast(1.2);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--glass-border-light);
+            margin-top: 20px;
+        }
+
+        /* Sticky Bottom Bar */
+        .sticky-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 32px);
+            max-width: 508px;
+            background: rgba(15, 12, 9, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 40px;
+            padding: 8px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 100;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+        }
+
+        .sticky-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.65rem;
+            font-weight: 500;
+            width: 25%;
+            transition: var(--transition);
+        }
+
+        .sticky-btn i {
+            font-size: 1.1rem;
+            color: var(--gold-primary);
+        }
+
+        .sticky-btn:hover {
+            color: var(--gold-light);
+        }
+
+        /* Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Overlay and Particles -->
+    <div class="bg-overlay"></div>
+    <canvas id="particle-canvas"></canvas>
+
+    <div class="container">
+
+        <!-- HERO SECTION -->
+        <header class="glass-card hero-header fade-up">
+            <div class="logo-wrapper gold-shine">
+                <div class="logo-inner">
+                    <i class="fa-solid fa-crown"></i>
+                </div>
+            </div>
+            <h1 class="brand-title gold-text">Bharat Wood</h1>
+            <div class="brand-subtitle">Corporation</div>
+            <p style="font-size: 0.8rem; color: #ccc; margin-bottom: 16px;">Premium Plywood • Laminates • Hardware • Interior Solutions</p>
+            <div class="owner-badge">
+                <i class="fa-solid fa-user-tie" style="color: var(--gold-primary);"></i>
+                Nilesh Bhanderi <span>| Owner</span>
+            </div>
+        </header>
+
+        <!-- QUICK ACTION BUTTONS -->
+        <section class="action-grid fade-up">
+            <a href="tel:+918200897507" class="btn-action primary gold-shine">
+                <i class="fa-solid fa-phone"></i> Call Now
+            </a>
+            <a href="https://wa.me/918200897507" target="_blank" class="btn-action secondary">
+                <i class="fa-brands fa-whatsapp" style="color: #25D366;"></i> WhatsApp
+            </a>
+            <a href="https://maps.app.goo.gl/dM8j5P7JoL6Gs4E19" target="_blank" class="btn-action secondary">
+                <i class="fa-solid fa-location-dot" style="color: #EA4335;"></i> Visit Showroom
+            </a>
+            <a href="mailto:bharatwoodcorporation19@gmail.com" class="btn-action secondary">
+                <i class="fa-solid fa-envelope" style="color: var(--gold-primary);"></i> Email Us
+            </a>
+            <button onclick="downloadVCF()" class="btn-action secondary full-width" style="border-color: var(--glass-border);">
+                <i class="fa-solid fa-address-card" style="color: var(--gold-primary);"></i> Save Contact Card (.VCF)
+            </button>
+        </section>
+
+        <!-- CONTACT DETAILS -->
+        <section class="glass-card fade-up">
+            <div class="section-title">
+                <i class="fa-solid fa-circle-info"></i> Contact Details
+            </div>
+            <div class="info-list">
+                <a href="tel:+918200897507" class="info-item">
+                    <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+                    <div class="info-content">
+                        <small>Phone Number</small>
+                        <p>+91 82008 97507</p>
+                    </div>
+                </a>
+                <a href="mailto:bharatwoodcorporation19@gmail.com" class="info-item">
+                    <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+                    <div class="info-content">
+                        <small>Email Address</small>
+                        <p>bharatwoodcorporation19@gmail.com</p>
+                    </div>
+                </a>
+                <a href="https://maps.app.goo.gl/dM8j5P7JoL6Gs4E19" target="_blank" class="info-item">
+                    <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <div class="info-content">
+                        <small>Showroom Address</small>
+                        <p>Nr. Shree Pipe & Fitting, Korat Vadi Road, B/h. Saptapadi Party Plot, Kalawad Road, Rajkot - 360005</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- PRODUCT GALLERY -->
+        <section class="glass-card fade-up">
+            <div class="section-title">
+                <i class="fa-solid fa-layer-group"></i> Exclusive Collections
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1546484475-7f7bd55792da?auto=format&fit=crop&w=800&q=80')">
+                    <img src="https://images.unsplash.com/photo-1546484475-7f7bd55792da?auto=format&fit=crop&w=400&q=80" alt="Plywood">
+                    <div class="gallery-overlay">
+                        <span>Premium Plywood</span>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80')">
+                    <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=400&q=80" alt="Laminates">
+                    <div class="gallery-overlay">
+                        <span>Luxury Laminates</span>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80')">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=400&q=80" alt="Architectural Hardware">
+                    <div class="gallery-overlay">
+                        <span>Architectural Hardware</span>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openModal('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80')">
+                    <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=400&q=80" alt="Interior Solutions">
+                    <div class="gallery-overlay">
+                        <span>Interior Solutions</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHY CHOOSE US -->
+        <section class="glass-card fade-up">
+            <div class="section-title">
+                <i class="fa-solid fa-award"></i> Why Choose Us
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h4>Waterproof Grade</h4>
+                    <p>Calibrated marine plywood designed for high durability.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-gem"></i>
+                    <h4>Ultra Premium</h4>
+                    <p>Exclusive finishes & imported designer laminates.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    <h4>Timely Delivery</h4>
+                    <p>Fast and safe fulfillment straight to your site.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-handshake"></i>
+                    <h4>Trusted Quality</h4>
+                    <p>High structural integrity and termite resistance.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- REVIEWS -->
+        <section class="glass-card fade-up">
+            <div class="section-title">
+                <i class="fa-solid fa-star"></i> Client Testimonials
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="reviewer-name">Rajesh Mehta</span>
+                    <div class="stars">★★★★★</div>
+                </div>
+                <p class="review-text">"Best plywood and hardware showroom in Rajkot. Nilesh Bhai suggests the best materials within our budget. Highly recommended for interior work!"</p>
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="reviewer-name">Amit Patel (Architect)</span>
+                    <div class="stars">★★★★★</div>
+                </div>
+                <p class="review-text">"Top-grade marine plywood and exclusive laminate designs. Outstanding service and authentic quality products."</p>
+            </div>
+        </section>
+
+        <!-- QR CODE & QR SCANNER SECTION -->
+        <section class="glass-card fade-up">
+            <div class="section-title">
+                <i class="fa-solid fa-qrcode"></i> Digital Business Card & Scanner
+            </div>
+            <div class="qr-wrapper">
+                <div class="qr-box" id="qrcode"></div>
+                <p class="qr-desc">Scan this QR code to view & save our digital card instantly.</p>
+                
+                <div style="display: flex; gap: 10px; width: 100%;">
+                    <button onclick="shareCard()" class="btn-action secondary" style="flex: 1;">
+                        <i class="fa-solid fa-share-nodes" style="color: var(--gold-primary);"></i> Share Card
+                    </button>
+                    <button onclick="openScanner()" class="btn-action primary gold-shine" style="flex: 1;">
+                        <i class="fa-solid fa-camera"></i> Scan QR Code
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- GOOGLE MAP EMBED -->
+        <section class="glass-card fade-up">
+            <div class="section-title">
+                <i class="fa-solid fa-map-location-dot"></i> Visit Our Store
+            </div>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3691.802381283626!2d70.76811257608246!3d22.285489743425515!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3959ca071804f5e7%3A0xb3bd62c2f42a59a7!2sKalawad%20Rd%2C%20Rajkot%2C%20Gujarat!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            © <span id="year"></span> Bharat Wood Corporation. All Rights Reserved.
+        </footer>
+
+    </div>
+
+    <!-- STICKY BOTTOM NAVIGATION BAR -->
+    <div class="sticky-bar">
+        <a href="tel:+918200897507" class="sticky-btn">
+            <i class="fa-solid fa-phone"></i>
+            <span>Call</span>
+        </a>
+        <a href="https://wa.me/918200897507" target="_blank" class="sticky-btn">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>WhatsApp</span>
+        </a>
+        <a href="https://maps.app.goo.gl/dM8j5P7JoL6Gs4E19" target="_blank" class="sticky-btn">
+            <i class="fa-solid fa-diamond-turn-right"></i>
+            <span>Directions</span>
+        </a>
+        <button onclick="openScanner()" class="sticky-btn" style="background:none; border:none; cursor:pointer;">
+            <i class="fa-solid fa-camera"></i>
+            <span>Scan QR</span>
+        </button>
+    </div>
+
+    <!-- IMAGE MODAL -->
+    <div id="imageModal" class="modal">
+        <span class="modal-close" onclick="closeModal()">&times;</span>
+        <img id="modalImg" src="" alt="Enlarged View">
+    </div>
+
+    <!-- QR SCANNER MODAL OVERLAY -->
+    <div id="scannerModal">
+        <div class="scanner-card">
+            <div class="section-title" style="justify-content: center;">
+                <i class="fa-solid fa-qrcode"></i> Live QR Scanner
+            </div>
+            <p style="font-size: 0.8rem; color: var(--text-muted);">Point camera at any QR code to scan</p>
+            
+            <div id="qr-reader"></div>
+            
+            <div id="scan-result">
+                <span style="font-size: 0.75rem; color: var(--gold-primary); display: block;">SCANNED RESULT:</span>
+                <p id="scan-text" style="margin-top: 5px; font-weight: 600;"></p>
+                <div class="scanner-actions">
+                    <button onclick="copyScanResult()" class="btn-action secondary" style="flex: 1; padding: 8px;">Copy</button>
+                    <a id="scan-link" href="#" target="_blank" class="btn-action primary" style="flex: 1; padding: 8px; display: none;">Open Link</a>
+                </div>
+            </div>
+
+            <button onclick="closeScanner()" class="btn-action secondary full-width" style="margin-top: 15px; border-color: rgba(255,255,255,0.2);">
+                Close Scanner
+            </button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // 1. Dynamic Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // 2. Floating Golden Particles Background
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedY = -(Math.random() * 0.5 + 0.2);
+                this.speedX = (Math.random() - 0.5) * 0.3;
+                this.opacity = Math.random() * 0.5 + 0.1;
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                if (this.y < 0) this.reset();
+            }
+            draw() {
+                ctx.fillStyle = `rgba(212, 175, 55, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        const particles = Array.from({ length: 45 }, () => new Particle());
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // 3. QR Code Generator
+        new QRCode(document.getElementById("qrcode"), {
+            text: window.location.href,
+            width: 140,
+            height: 140,
+            colorDark : "#000000",
+            colorLight : "#ffffff",
+            correctLevel : QRCode.CorrectLevel.H
+        });
+
+        // 4. QR Scanner Logic
+        let html5QrCode = null;
+
+        function openScanner() {
+            document.getElementById('scannerModal').style.display = 'flex';
+            document.getElementById('scan-result').style.display = 'none';
+
+            if (!html5QrCode) {
+                html5QrCode = new Html5Qrcode("qr-reader");
+            }
+
+            const config = { fps: 10, qrbox: { width: 220, height: 220 } };
+
+            html5QrCode.start(
+                { facingMode: "environment" },
+                config,
+                onScanSuccess
+            ).catch(err => {
+                console.error("Unable to start scanning", err);
+                alert("Camera access failed or is denied. Please allow camera permissions.");
+            });
+        }
+
+        function onScanSuccess(decodedText) {
+            document.getElementById('scan-result').style.display = 'block';
+            document.getElementById('scan-text').textContent = decodedText;
+
+            const scanLinkBtn = document.getElementById('scan-link');
+            if (decodedText.startsWith('http://') || decodedText.startsWith('https://')) {
+                scanLinkBtn.href = decodedText;
+                scanLinkBtn.style.display = 'inline-flex';
+            } else {
+                scanLinkBtn.style.display = 'none';
+            }
+        }
+
+        function copyScanResult() {
+            const text = document.getElementById('scan-text').textContent;
+            navigator.clipboard.writeText(text);
+            alert("Scanned result copied to clipboard!");
+        }
+
+        function closeScanner() {
+            if (html5QrCode) {
+                html5QrCode.stop().then(() => {
+                    document.getElementById('scannerModal').style.display = 'none';
+                }).catch(err => {
+                    document.getElementById('scannerModal').style.display = 'none';
+                });
+            } else {
+                document.getElementById('scannerModal').style.display = 'none';
+            }
+        }
+
+        // 5. Download Contact VCF
+        function downloadVCF() {
+            const vcfData = `BEGIN:VCARD
+VERSION:3.0
+FN:Nilesh Bhanderi - Bharat Wood Corporation
+ORG:Bharat Wood Corporation
+TITLE:Owner
+TEL;TYPE=CELL:+918200897507
+EMAIL:bharatwoodcorporation19@gmail.com
+ADR;TYPE=WORK:;;Nr. Shree Pipe & Fitting, Korat Vadi Road, B/h. Saptapadi Party Plot, Kalawad Road;Rajkot;Gujarat;360005;India
+NOTE:Premium Plywood, Laminates, Hardware & Interior Solutions
+END:VCARD`;
+
+            const blob = new Blob([vcfData], { type: 'text/vcard;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', 'Bharat_Wood_Corporation.vcf');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // 6. Share Functionality
+        async function shareCard() {
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'Bharat Wood Corporation',
+                        text: 'Digital Business Card of Bharat Wood Corporation - Premium Plywood, Laminates & Hardware Solutions.',
+                        url: window.location.href
+                    });
+                } catch (err) {
+                    console.log('Share canceled');
+                }
+            } else {
+                navigator.clipboard.writeText(window.location.href);
+                alert("Business Card Link copied to clipboard!");
+            }
+        }
+
+        // 7. Image Modal Preview
+        function openModal(src) {
+            document.getElementById('modalImg').src = src;
+            document.getElementById('imageModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').style.display = 'none';
+        }
+
+        // 8. Scroll Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
