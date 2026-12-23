@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>Vaultly — Personal Document Vault</title>
+<style>
+:root{--bg:#0b0d12;--panel:#14171f;--panel2:#1b1f2a;--line:#2a3040;--text:#f4f1ea;--muted:#9aa1b2;--gold:#e8c27d;--gold2:#b5833c;--red:#ff8589;--green:#7fd8ac;--shadow:0 14px 40px #0007;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#4a371955,transparent 70%),radial-gradient(700px 500px at -10% 40%,#1d2b4a66,transparent 70%),var(--bg);background-attachment:fixed}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hidden{display:none!important}
+.wrap{max-width:1100px;margin:auto;padding:22px 18px 110px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#fbe5b4,#a87530);color:#231806;box-shadow:0 8px 26px #d6a64a40,inset 0 1px 0 #fff8}
+.logo svg.i{width:25px;height:25px}
+.brand h1{font:24px var(--serif);letter-spacing:1px;margin:0}
+.brand small{display:block;font-size:10px;letter-spacing:2px;color:var(--muted)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 16px;border-radius:13px;border:1px solid var(--line);background:linear-gradient(180deg,#202531,#181c26);font-weight:600;box-shadow:inset 0 1px 0 #ffffff0d;transition:transform .15s,border-color .15s,filter .15s}
+.btn:hover{border-color:#8d7143;transform:translateY(-1px);filter:brightness(1.1)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.5;cursor:wait}
+.btn.primary{background:linear-gradient(135deg,#fbe3ae,#c28d43);color:#221704;border-color:#f3d596;font-weight:750;box-shadow:0 8px 24px #c28d4340,inset 0 1px 0 #fff9}
+.btn.danger{color:var(--red);border-color:#6b373c}
+.btn.icon{width:42px;padding:0}
+.btn.small{min-height:34px;padding:5px 11px;font-size:12px;border-radius:10px}
+.btn.small.icon{width:34px;padding:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.hero{position:relative;overflow:hidden;border:1px solid #67522f;border-radius:26px;padding:30px;background:linear-gradient(115deg,#2a2112,#16161b 55%,#141a28);box-shadow:var(--shadow)}
+.hero h2{font:clamp(27px,5vw,40px)/1.15 var(--serif);margin:8px 0 10px;max-width:560px}
+.hero p{margin:0;color:#b9b0a0;max-width:460px;font-size:14px}
+.eyebrow{font-size:11px;letter-spacing:2.6px;color:var(--gold);font-weight:700}
+.dial{position:absolute;right:-45px;top:50%;translate:0 -50%;width:300px;opacity:.38;pointer-events:none}
+.dial .spin{transform-origin:100px 100px;animation:spin 60s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,170px));gap:10px;margin-top:24px;position:relative}
+.stat{padding:12px 15px;border-radius:15px;background:#07080b88;border:1px solid #e8c27d26}
+.stat b{display:block;font:26px var(--serif);color:#f3d9a4}
+.stat span{font-size:11px;color:var(--muted)}
+.tools{display:grid;grid-template-columns:1fr auto auto;gap:9px;margin:20px 0 12px}
+.field{width:100%;min-height:44px;background:#0e1118;border:1px solid var(--line);border-radius:13px;padding:10px 13px;outline:none;color-scheme:dark}
+.field:focus{border-color:var(--gold);box-shadow:0 0 0 3px #e8c27d22}
+textarea.field{resize:vertical}
+.searchbox{position:relative}
+.searchbox svg{position:absolute;left:14px;top:13px;color:var(--muted)}
+.searchbox .field{padding-left:42px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.chip{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;border:1px solid var(--line);background:var(--panel);border-radius:40px;padding:8px 14px;font-size:13px;font-weight:600;color:var(--muted)}
+.chip.on{background:#e8c27d1f;border-color:var(--gold);color:#ffe3ac}
+.chip em{font-style:normal;font-size:11px;opacity:.7}
+.actionsbar{margin:6px 0 18px}
+.alert{border:1px solid #7a5b2b;background:linear-gradient(135deg,#2a2010,#19150e);border-radius:16px;padding:14px 16px;margin-bottom:16px;font-size:13px}
+.alert b{display:flex;gap:8px;align-items:center;color:#ffdc9b;margin-bottom:6px}
+.alert button{display:block;background:none;border:0;padding:4px 0;text-align:left}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:15px}
+.card{--c:#e8c27d;position:relative;display:flex;flex-direction:column;min-width:0;border-radius:20px;border:1px solid var(--line);background:linear-gradient(160deg,#1a1e28,#11131a);overflow:hidden;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s;animation:rise .3s both}
+.card:hover{transform:translateY(-4px);border-color:var(--c);box-shadow:var(--shadow)}
+@keyframes rise{from{opacity:0;translate:0 8px}}
+.cover{height:104px;display:grid;place-items:center;background:radial-gradient(circle at 30% 0,color-mix(in srgb,var(--c) 34%,transparent),transparent 75%),#10131a;color:var(--c);border-bottom:1px solid var(--line)}
+.cover svg.i{width:40px;height:40px;stroke-width:1.4}
+.cover img{width:100%;height:104px;object-fit:cover}
+.card .body{padding:13px 15px 14px}
+.card h3{font:17px var(--serif);margin:0 0 3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;min-height:22px}
+.pill{font-size:10px;font-weight:700;padding:4px 9px;border-radius:20px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 34%,transparent)}
+.pill.warn{--c:#ffc766}.pill.bad{--c:#ff8589}
+.star{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:1px solid #ffffff22;background:#080a0ebb;display:grid;place-items:center;color:#c9ced9}
+.star.on{color:var(--gold)}.star.on svg{fill:currentColor}
+.empty{text-align:center;padding:44px 18px;border:1px dashed #665332;border-radius:22px;color:var(--muted);background:#ffffff05}
+.empty>svg.i{width:48px;height:48px;color:var(--gold);stroke-width:1.3}
+.empty b{display:block;color:var(--text);font:21px var(--serif);margin:10px 0 4px}
+.empty .btn{margin-top:16px}
+.foot{margin-top:24px;display:flex;gap:10px;font-size:12px;color:var(--muted)}
+.overlay{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:14px;background:#030406d9;backdrop-filter:blur(10px)}
+.overlay.show{display:flex}
+.modal{width:min(580px,100%);max-height:92vh;max-height:92dvh;overflow:auto;background:linear-gradient(160deg,#1b1f29,#101218);border:1px solid #4b4130;border-radius:24px;padding:22px;box-shadow:0 30px 90px #000c;animation:rise .25s}
+.modal h2{font:24px var(--serif);margin:0;color:#f6e2ba;overflow-wrap:anywhere}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.sub{color:var(--muted);font-size:13px;margin:6px 0 14px}
+label{display:block;font-size:12px;font-weight:700;color:#cbd0dc;margin:13px 0 6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.withbtn{display:flex;gap:7px}.withbtn .field{min-width:0}
+.drop{display:block;border:1.5px dashed #6d5a36;border-radius:15px;padding:18px;text-align:center;background:#0e1016;cursor:pointer;font-weight:500;color:var(--muted)}
+.drop.over,.drop:hover{border-color:var(--gold);background:#e8c27d10}
+.drop b{display:block;color:var(--text);margin-top:4px}
+.file{display:flex;align-items:center;gap:10px;background:#0e1016;border:1px solid var(--line);border-radius:13px;padding:8px 8px 8px 13px;margin-top:8px;font-size:12px}
+.file span{flex:1;min-width:0;overflow-wrap:anywhere}
+.end{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:20px}
+.detail{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.detail div{flex:1;min-width:0}
+.detail small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px}
+.detail strong{display:block;overflow-wrap:anywhere;white-space:pre-wrap;font-weight:600}
+.gate{z-index:5;background:radial-gradient(800px 500px at 50% 0,#4a371966,transparent),var(--bg);overflow:auto}
+.lock{max-width:420px;text-align:center;margin:auto}
+.lock .logo{width:76px;height:76px;border-radius:50%;margin:0 auto 16px}
+.lock .logo svg.i{width:36px;height:36px}
+.lock .field{text-align:center;margin-top:9px}
+.lock .btn{width:100%;margin-top:11px}
+.meter{height:5px;border-radius:5px;background:#ffffff12;margin-top:8px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;transition:.25s}
+.err{color:var(--red);font-size:13px;min-height:20px;margin-top:8px}
+#toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:30;background:#f3e2bd;color:#221704;font-weight:700;font-size:13px;padding:11px 18px;border-radius:30px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;width:max-content;max-width:92vw;text-align:center}
+#toast.show{opacity:1}
+#ask{z-index:20}
+#previewBody{text-align:center}
+#previewBody img{max-width:100%;border-radius:12px}
+#previewBody iframe{width:100%;height:68vh;border:0;border-radius:12px;background:#fff}
+.store{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:14px;align-items:center;border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:14px 16px;margin-top:14px}
+.store small{display:block;font-size:10px;letter-spacing:1.2px;color:var(--muted)}
+.store strong{font-size:14px}.store .good{color:var(--green)}.store .due{color:var(--gold)}
+.grid.list{grid-template-columns:1fr}
+.grid.list .card{flex-direction:row;align-items:center}
+.grid.list .cover{width:86px;height:100%;min-height:96px;flex:none;border:0;border-right:1px solid var(--line)}
+.grid.list .cover img{width:86px;height:100%;min-height:96px}
+.grid.list .body{flex:1;min-width:0;padding-right:54px}
+.thumb{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none}
+.nav{display:none}
+[data-theme=light]{--bg:#f5f1e8;--panel:#fffdf8;--line:#ddd2bc;--text:#211c12;--muted:#6b6354;--gold:#8a6119;--red:#b3261e;--green:#17714a;--shadow:0 14px 34px #5a46201f}
+[data-theme=light] body{background:radial-gradient(900px 500px at 85% -10%,#f0d9a866,transparent 70%),var(--bg)}
+[data-theme=light] .btn:not(.primary),[data-theme=light] .card,[data-theme=light] .modal,[data-theme=light] .alert,[data-theme=light] .hero{background:var(--panel)}
+[data-theme=light] .field,[data-theme=light] .drop,[data-theme=light] .file,[data-theme=light] .cover,[data-theme=light] .stat{background-color:#faf6ec;color-scheme:light}
+[data-theme=light] .dial circle[fill="#17130c"]{fill:var(--panel)}
+[data-theme=light] .gate{background:var(--bg)}
+[data-theme=light] .hero p,[data-theme=light] label,[data-theme=light] .alert b{color:var(--muted)}
+[data-theme=light] .modal h2,[data-theme=light] .stat b,[data-theme=light] .chip.on{color:var(--gold)}
+[data-theme=light] .card{--ink:#211c12}
+[data-theme=light] .cover svg.i{filter:brightness(.6)}
+[data-theme=light] .pill{color:color-mix(in srgb,var(--c) 40%,#000)}
+[data-theme=light] .star{background:#fffc;color:#6b6354}[data-theme=light] .star.on{color:#b98314}
+@media(max-width:620px){
+.wrap{padding:14px 12px 110px}
+.hero{padding:22px 18px}.dial{width:210px;right:-80px;top:22%;opacity:.18}
+.stats{gap:7px}.stat{padding:10px}.stat b{font-size:22px}.stat span{font-size:10px}
+.tools{grid-template-columns:1fr 1fr}.searchbox{grid-column:1/-1}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cover,.cover img{height:86px}.card .body{padding:10px 11px}.card h3{font-size:15px}.meta{font-size:11px}
+.top #addBtn,.top #lockBtn,.actionsbar .btn:not(#viewBtn){display:none}
+.store{grid-template-columns:1fr 1fr}.store .btn{grid-column:1/-1}
+.nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:4;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line)}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;font-size:10px;font-weight:700;color:var(--muted);padding:6px 0}
+.nav svg.i{width:22px;height:22px}
+.nav .main svg.i{width:46px;height:46px;margin-top:-26px;padding:11px;border-radius:50%;background:linear-gradient(135deg,#fbe3ae,#c28d43);color:#221704;box-shadow:0 6px 18px #c28d4366}
+#toast{bottom:92px}
+.actionsbar .btn{flex:1;padding:8px;font-size:12px}
+.overlay{padding:8px;align-items:flex-end}.gate{align-items:center}.modal{padding:18px}.two{grid-template-columns:1fr}
+.brand small{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-vault" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z"/><circle cx="12" cy="11" r="2"/><path d="M12 13v3"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.500l2.600 5.300 5.900.900-4.200 4.100 1 5.800-5.300-2.800-5.300 2.800 1-5.800-4.200-4.100 5.900-.9z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 15h.01M15 9h.01M9 15h.01M12 12h.01"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-Identity" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.500" cy="11" r="2"/><path d="M6 16c1-2 4-2 5 0M14 10h4M14 14h3"/></symbol>
+<symbol id="i-Finance" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></symbol>
+<symbol id="i-Education" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v5"/></symbol>
+<symbol id="i-Property" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+<symbol id="i-Vehicle" viewBox="0 0 24 24"><path d="M5 16H3v-4l3-6h12l3 6v4h-2M9 16h6M3 12h18"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></symbol>
+<symbol id="i-Health" viewBox="0 0 24 24"><path d="M12 20S3 15 3 9a4.500 4.500 0 019-1 4.500 4.500 0 019 1c0 6-9 11-9 11zM8 12h2l1-2 2 4 1-2h2"/></symbol>
+<symbol id="i-Accounts" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></symbol>
+<symbol id="i-Other" viewBox="0 0 24 24"><path d="M3 6h6l2 3h10v11H3z"/></symbol>
+</defs></svg>
+
+<main class="wrap hidden" id="app">
+<header class="top"><div class="brand"><div class="logo"><svg class="i"><use href="#i-vault"/></svg></div><div><h1>Vaultly</h1><small>THE PRIVATE DOCUMENT VAULT</small></div></div>
+<div class="row"><button class="btn icon" id="themeBtn" aria-label="Light or dark theme" title="Light or dark"><svg class="i"><use href="#i-sun"/></svg></button><button class="btn" id="lockBtn"><svg class="i"><use href="#i-lock"/></svg>Lock</button><button class="btn primary" id="addBtn"><svg class="i"><use href="#i-plus"/></svg>Add item</button></div></header>
+<section class="hero">
+<svg class="dial" viewBox="0 0 200 200" fill="none" stroke="#e8c27d" aria-hidden="true"><circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="78" stroke-width="3"/><g class="spin"><circle cx="100" cy="100" r="62" stroke-width="12" stroke-dasharray="2 8"/><path d="M100 55v90M55 100h90M68 68l64 64M132 68l-64 64" stroke-width="3"/></g><circle cx="100" cy="100" r="24" fill="#17130c" stroke-width="3"/></svg>
+<div class="eyebrow">PERSONAL VAULT</div><h2>Your life, beautifully kept in one place.</h2><p>A discreet home for your identity, records, memories and digital keys.</p>
+<div class="stats"><div class="stat"><b id="count">0</b><span>Saved items</span></div><div class="stat"><b id="filesCount">0</b><span>Attachments</span></div><div class="stat"><b id="dueCount">0</b><span>Expiring soon</span></div></div>
+</section>
+<section class="store" aria-label="Your stored data">
+<div><small>SAVED ON THIS DEVICE</small><strong id="storeSize">—</strong></div>
+<div><small>BROWSER PROTECTION</small><strong id="storeSafe">—</strong></div>
+<div><small>LAST BACKUP</small><strong id="storeBackup">—</strong></div>
+<button class="btn small" type="button" data-press="backupBtn"><svg class="i"><use href="#i-down"/></svg>Back up now</button>
+</section>
+<div class="tools">
+<div class="searchbox"><svg class="i"><use href="#i-search"/></svg><input class="field" id="search" type="search" placeholder="Search name, ID, notes…" aria-label="Search"></div>
+<select class="field" id="folderFilter" aria-label="Folder"></select>
+<select class="field" id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="name">Name A–Z</option><option value="date">By date</option></select>
+</div>
+<div class="chips" id="chips"></div>
+<div class="row actionsbar">
+<button class="btn small" id="viewBtn"><svg class="i"><use href="#i-list"/></svg><span>List view</span></button>
+<button class="btn small" id="scanBtn"><svg class="i"><use href="#i-camera"/></svg>Scan</button>
+<button class="btn small" id="backupBtn"><svg class="i"><use href="#i-down"/></svg>Backup</button>
+<button class="btn small" id="restoreBtn"><svg class="i"><use href="#i-up"/></svg>Restore</button>
+</div>
+<div id="expiryPanel"></div>
+<div class="grid" id="items"></div>
+<div class="empty hidden" id="empty"><svg class="i"><use href="#i-vault"/></svg><b id="emptyTitle"></b><div id="emptyText"></div><button class="btn primary" id="emptyAdd"><svg class="i"><use href="#i-plus"/></svg>Add your first item</button></div>
+<div class="foot"><svg class="i"><use href="#i-lock"/></svg><div>Encrypted on this device with your master password. No cloud sync, so keep an encrypted backup somewhere safe. The vault locks itself after 5 minutes without activity.</div></div>
+<nav class="nav" aria-label="Main">
+<button type="button" data-press="scanBtn"><svg class="i"><use href="#i-camera"/></svg>Scan</button>
+<button type="button" data-press="backupBtn"><svg class="i"><use href="#i-down"/></svg>Backup</button>
+<button type="button" class="main" data-press="addBtn"><svg class="i"><use href="#i-plus"/></svg>Add</button>
+<button type="button" data-press="restoreBtn"><svg class="i"><use href="#i-up"/></svg>Restore</button>
+<button type="button" data-press="lockBtn"><svg class="i"><use href="#i-lock"/></svg>Lock</button>
+</nav>
+</main>
+
+<div class="overlay gate show" id="gate"><form class="modal lock" id="gateForm"><div class="logo"><svg class="i"><use href="#i-vault"/></svg></div>
+<h2 id="gateTitle">Create your private vault</h2><p class="sub" id="gateDesc"></p>
+<input class="field" type="password" id="master" placeholder="Master password" aria-label="Master password">
+<div class="meter" id="meter"><i></i></div>
+<input class="field" type="password" id="master2" placeholder="Confirm master password" aria-label="Confirm master password">
+<button class="btn primary" id="unlockBtn" type="submit">Create vault</button>
+<button class="btn" id="gateRestore" type="button"><svg class="i"><use href="#i-up"/></svg>Restore from a backup</button>
+<div class="err" id="gateErr" role="alert"></div>
+<div class="sub">Vaultly cannot reset or recover a forgotten password.</div></form></div>
+<input id="restoreFile" type="file" accept=".vault,.json,application/json" class="hidden">
+<input id="cameraFile" type="file" accept="image/*" capture="environment" class="hidden">
+
+<div class="overlay" id="editor"><div class="modal"><div class="mhead"><h2 id="editTitle">Add vault item</h2><button class="btn icon" type="button" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+<form id="itemForm" autocomplete="off">
+<label for="name">Item name *</label><input class="field" id="name" required maxlength="90" placeholder="e.g. Aadhaar Card, Passport, Gmail">
+<div class="two"><div><label for="category">Category</label><select class="field" id="category"></select></div><div><label for="folder">Folder</label><input class="field" id="folder" maxlength="80" list="folderList" placeholder="e.g. Family"><datalist id="folderList"></datalist></div></div>
+<label for="username">Username / ID number</label><input class="field" id="username" maxlength="180" placeholder="Optional">
+<label for="secret">Password / PIN / secret</label><div class="withbtn"><input class="field" id="secret" type="password" maxlength="500" autocomplete="new-password" placeholder="Optional"><button type="button" class="btn icon" id="revealBtn" aria-label="Show or hide"><svg class="i"><use href="#i-eye"/></svg></button><button type="button" class="btn icon" id="genBtn" aria-label="Generate password" title="Generate password"><svg class="i"><use href="#i-dice"/></svg></button></div>
+<div class="two"><div><label for="dateType">Date type</label><select class="field" id="dateType"><option value="expiry">Expiry date</option><option value="issue">Issue date</option></select></div><div><label for="date">Date</label><input class="field" id="date" type="date"></div></div>
+<label for="notes">Notes</label><textarea class="field" id="notes" rows="3" maxlength="3000" placeholder="Address, policy number, reminders…"></textarea>
+<label>Photos and documents</label><label class="drop" id="drop"><svg class="i"><use href="#i-up"/></svg><b>Tap to choose files or drop them here</b>Images, PDF, Word, text. Up to 12 MB each.<input id="files" type="file" accept="image/*,.pdf,.doc,.docx,.txt" multiple class="hidden"></label>
+<div id="fileList"></div>
+<div class="end"><button type="button" class="btn" data-close>Cancel</button><button class="btn primary" type="submit" id="saveBtn"><svg class="i"><use href="#i-lock"/></svg>Save securely</button></div>
+</form></div></div>
+
+<div class="overlay" id="viewer"><div class="modal"><div class="mhead"><h2 id="viewName"></h2><button class="btn icon" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+<div id="viewDetails"></div><div class="end"><button class="btn danger" id="deleteItem"><svg class="i"><use href="#i-trash"/></svg>Delete</button><button class="btn primary" id="editItem"><svg class="i"><use href="#i-edit"/></svg>Edit</button></div></div></div>
+
+<div class="overlay" id="preview"><div class="modal" style="width:min(900px,100%)"><div class="mhead"><h2 id="previewTitle"></h2><button class="btn icon" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div id="previewBody"></div></div></div>
+
+<div class="overlay" id="ask"><form class="modal" id="askForm" style="width:min(400px,100%)"><h2 id="askTitle"></h2><p class="sub" id="askText"></p><input class="field" type="password" id="askInput" aria-label="Backup password"><div class="end"><button type="button" class="btn" id="askNo">Cancel</button><button class="btn primary" type="submit" id="askYes">OK</button></div></form></div>
+<div id="toast" role="status"></div>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id), DB='vaultly_db_v1', STORE='records', META='meta';
+const CATS={Identity:'#8fb7ff',Finance:'#e8c27d',Education:'#c4a2ff',Property:'#7fd8ac',Vehicle:'#6fd3e6',Health:'#ff94ad',Accounts:'#ffab73',Other:'#b9c0d0'};
+const MAX=12*1024*1024, LOCK_MS=5*60*1000;
+const enc=new TextEncoder(), dec=new TextDecoder();
+let db,key=null,salt=null,records=[],editing=null,viewing=null,draft=[],category='All',thumbs=[],previewUrl=null,lockTimer,askDone=null,toastTimer;
+
+/* ---------- storage and crypto (same format as version 1) ---------- */
+function openDB(){return new Promise((ok,no)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>{r.result.createObjectStore(STORE,{keyPath:'id'});r.result.createObjectStore(META)};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+/* run changes in one transaction: all succeed or none do */
+function write(fn){return new Promise((ok,no)=>{const t=db.transaction([STORE,META],'readwrite');t.oncomplete=()=>ok();t.onerror=t.onabort=()=>no(t.error);fn(t.objectStore(STORE),t.objectStore(META))})}
+function read(store,method,arg){return new Promise((ok,no)=>{const r=db.transaction(store).objectStore(store)[method](arg);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+async function derive(pass,s){const m=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:s,iterations:310000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function encrypt(obj,k=key){const iv=crypto.getRandomValues(new Uint8Array(12)),c=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,enc.encode(JSON.stringify(obj)));return{iv:[...iv],cipher:Array.from(new Uint8Array(c))}}
+async function decrypt(p,k=key){return JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(p.iv)},k,new Uint8Array(p.cipher))))}
+const b64=a=>btoa(String.fromCharCode(...a)), from64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+
+/* ---------- small helpers ---------- */
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function icon(name){const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS('http://www.w3.org/2000/svg','use');s.setAttribute('class','i');u.setAttribute('href','#i-'+name);s.append(u);return s}
+function button(cls,ic,text,fn,label){const b=el('button','btn '+cls);b.type='button';b.append(icon(ic));if(text)b.append(text);if(label)b.setAttribute('aria-label',label);b.onclick=fn;return b}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2800)}
+function ask(title,text,{password=false,yes='OK'}={}){$('askTitle').textContent=title;$('askText').textContent=text;$('askYes').textContent=yes;$('askInput').value='';$('askInput').classList.toggle('hidden',!password);$('ask').classList.add('show');(password?$('askInput'):$('askYes')).focus();return new Promise(r=>askDone=v=>{$('ask').classList.remove('show');$('askInput').value='';askDone=null;r(v)})}
+$('askForm').onsubmit=e=>{e.preventDefault();askDone?.($('askInput').classList.contains('hidden')?true:$('askInput').value)};
+$('askNo').onclick=()=>askDone?.(null);
+function daysLeft(x){if(!x.date||x.dateType==='issue')return null;const t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(x.date+'T00:00:00')-t)/86400000)}
+const dueText=d=>d<0?`Expired ${-d} day${d===-1?'':'s'} ago`:d===0?'Expires today':`Expires in ${d} day${d===1?'':'s'}`;
+const fmtDate=s=>new Date(s+'T00:00:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+const blobOf=a=>new Blob([new Uint8Array(a.data)],{type:a.type||'application/octet-stream'});
+const size=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+
+/* ---------- unlock and lock ---------- */
+let isNew=true, orphans=0;
+async function gate(title){
+  const stored=await read(META,'get','salt');salt=stored?from64(stored):null;isNew=!salt;
+  orphans=isNew?await read(STORE,'count'):0;
+  $('gateTitle').textContent=title||(isNew?'Create your private vault':'Welcome back');
+  $('gateDesc').textContent=orphans?`Found ${orphans} item(s) from the old version whose unlock key was never saved. They can only be recovered from a backup file.`:isNew?'Choose a strong master password, at least 8 characters.':'Enter your master password to unlock.';
+  $('master2').classList.toggle('hidden',!isNew);$('meter').classList.toggle('hidden',!isNew);
+  $('unlockBtn').textContent=isNew?'Create vault':'Unlock vault';
+  $('gate').classList.add('show');$('master').focus();
+}
+$('master').oninput=()=>{const p=$('master').value,s=[p.length>=8,p.length>=12,/[a-z]/.test(p)&&/[A-Z]/.test(p),/\d/.test(p),/[^\w]/.test(p)].filter(Boolean).length,i=$('meter').firstElementChild;i.style.width=s*20+'%';i.style.background=s<3?'var(--red)':s<4?'var(--gold)':'var(--green)'};
+$('gateForm').onsubmit=async e=>{
+  e.preventDefault();const p=$('master').value;$('gateErr').textContent='';
+  if(p.length<8){$('gateErr').textContent='Use at least 8 characters.';return}
+  if(isNew&&p!==$('master2').value){$('gateErr').textContent='Passwords do not match.';return}
+  $('unlockBtn').disabled=true;
+  try{
+    if(isNew){
+      if(orphans&&!await ask('Erase unreadable items?',`Creating a new vault permanently removes the ${orphans} old item(s). Cancel if you might still find a backup.`,{yes:'Erase and create'}))return;
+      const s=crypto.getRandomValues(new Uint8Array(16)),k=await derive(p,s),check=await encrypt('vaultly',k);
+      await write((r,m)=>{r.clear();m.put(b64(s),'salt');m.put(check,'check')});
+      salt=s;key=k;records=[];
+    }else{
+      const k=await derive(p,salt),check=await read(META,'get','check'),out=[];
+      try{if(check)await decrypt(check,k);for(const r of await read(STORE,'getAll'))out.push({...await decrypt(r.payload,k),id:r.id})}
+      catch{throw Error('Incorrect master password. Try again.')}
+      if(!check){const c=await encrypt('vaultly',k);await write((r,m)=>m.put(c,'check'))}
+      key=k;records=out;
+    }
+    open_();
+  }catch(err){$('gateErr').textContent=err.message}
+  finally{$('unlockBtn').disabled=false}
+};
+function open_(){$('gate').classList.remove('show');$('app').classList.remove('hidden');$('master').value=$('master2').value='';$('meter').firstElementChild.style.width=0;activity();render()}
+function lock(){
+  if(!key)return;key=null;records=[];viewing=editing=null;draft=[];clearTimeout(lockTimer);askDone?.(null);
+  ['editor','viewer','preview'].forEach(closeModal);$('itemForm').reset();$('search').value='';category='All';
+  freeThumbs();['items','expiryPanel','viewDetails','fileList','folderList','folderFilter','chips'].forEach(i=>$(i).replaceChildren());
+  $('viewName').textContent='';$('app').classList.add('hidden');gate('Vault locked');
+}
+function activity(){if(!key)return;clearTimeout(lockTimer);lockTimer=setTimeout(lock,LOCK_MS)}
+['pointerdown','keydown','scroll'].forEach(t=>addEventListener(t,activity,true));
+$('lockBtn').onclick=lock;
+
+/* ---------- preferences and storage status ---------- */
+const pref={get(k){try{return localStorage.getItem('vaultly_'+k)}catch{return null}},set(k,v){try{localStorage.setItem('vaultly_'+k,v)}catch{}}};
+function setTheme(t){document.documentElement.dataset.theme=t;pref.set('theme',t)}
+setTheme(pref.get('theme')||'dark');
+$('themeBtn').onclick=()=>setTheme(document.documentElement.dataset.theme==='light'?'dark':'light');
+function setView(v){$('items').classList.toggle('list',v==='list');$('viewBtn').querySelector('span').textContent=v==='list'?'Grid view':'List view';pref.set('view',v)}
+setView(pref.get('view')||'grid');
+$('viewBtn').onclick=()=>setView($('items').classList.contains('list')?'grid':'list');
+document.querySelectorAll('[data-press]').forEach(b=>b.onclick=()=>$(b.dataset.press).click());
+async function storageStatus(){
+  const bytes=records.reduce((n,x)=>n+(x.attachments||[]).reduce((m,a)=>m+(a.size||a.data.length),0),0),files=records.reduce((n,x)=>n+(x.attachments?.length||0),0);
+  $('storeSize').textContent=`${records.length} item${records.length===1?'':'s'}, ${files} file${files===1?'':'s'}${files?' ('+size(bytes)+')':''}`;
+  const last=Number(pref.get('backup')),changed=records.some(x=>x.updated>last);
+  $('storeBackup').textContent=last?new Date(last).toLocaleDateString()+(changed?' · new changes':''):'Never';
+  $('storeBackup').className=records.length&&(!last||changed)?'due':'good';
+  let kept=false;try{kept=await navigator.storage?.persisted?.()}catch{}
+  $('storeSafe').textContent=kept?'On':'Not guaranteed';$('storeSafe').className=kept?'good':'due';
+}
+
+/* ---------- main screen ---------- */
+function freeThumbs(){thumbs.forEach(URL.revokeObjectURL);thumbs=[]}
+function render(){
+  if(!key)return;
+  const folders=[...new Set(records.map(x=>x.folder).filter(Boolean))].sort(),chosen=$('folderFilter').value;
+  $('folderFilter').replaceChildren(new Option('All folders',''),...folders.map(f=>new Option(f,f)));
+  $('folderFilter').value=folders.includes(chosen)?chosen:'';
+  $('folderList').replaceChildren(...folders.map(f=>new Option(f)));
+  const chips=[['All','All',records.length],['Fav','Favourites',records.filter(x=>x.fav).length],...Object.keys(CATS).map(c=>[c,c,records.filter(x=>x.category===c).length])];
+  $('chips').replaceChildren(...chips.filter(([id,,n])=>id==='All'||id===category||n).map(([id,label,n])=>{const b=el('button','chip'+(id===category?' on':''),label);b.type='button';b.setAttribute('aria-pressed',id===category);b.append(el('em','',n));b.onclick=()=>{category=id;render()};return b}));
+  const q=$('search').value.trim().toLowerCase(),folder=$('folderFilter').value,sort=$('sort').value;
+  const list=records.filter(x=>(category==='All'||(category==='Fav'?x.fav:x.category===category))&&(!folder||x.folder===folder)&&[x.name,x.username,x.notes,x.category,x.folder].join(' ').toLowerCase().includes(q))
+    .sort((a,b)=>sort==='name'?a.name.localeCompare(b.name):sort==='date'?(a.date||'9999').localeCompare(b.date||'9999'):b.updated-a.updated);
+  $('count').textContent=records.length;
+  $('filesCount').textContent=records.reduce((n,x)=>n+(x.attachments?.length||0),0);
+  const due=records.map(x=>({x,d:daysLeft(x)})).filter(o=>o.d!==null&&o.d<=30).sort((a,b)=>a.d-b.d);
+  $('dueCount').textContent=due.length;
+  $('expiryPanel').replaceChildren();
+  if(due.length){const box=el('div','alert'),h=el('b');h.append(icon('clock'),'Expiry reminders');box.append(h,...due.map(({x,d})=>{const b=el('button','',`${x.name}: ${dueText(d).toLowerCase()}`);b.onclick=()=>show(x.id);return b}));$('expiryPanel').append(box)}
+  storageStatus();
+  freeThumbs();
+  $('items').replaceChildren(...list.map(card));
+  $('empty').classList.toggle('hidden',list.length>0);
+  $('emptyTitle').textContent=records.length?'Nothing matches':'Your vault is ready';
+  $('emptyText').textContent=records.length?'Try another search, folder or category.':'Add a document, password or personal record.';
+  $('emptyAdd').classList.toggle('hidden',records.length>0);
+}
+function card(x){
+  const c=el('article','card'),cover=el('div','cover'),body=el('div','body'),tags=el('div','tags'),cat=CATS[x.category]?x.category:'Other';
+  c.style.setProperty('--c',CATS[cat]);c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-label','Open '+x.name);
+  const pic=x.attachments?.find(a=>a.type?.startsWith('image/'));
+  if(pic){const img=el('img');img.alt='';img.src=URL.createObjectURL(blobOf(pic));thumbs.push(img.src);cover.append(img)}else cover.append(icon(cat));
+  const star=el('button','star'+(x.fav?' on':''));star.type='button';star.append(icon('star'));star.setAttribute('aria-label',x.fav?'Remove favourite':'Add favourite');
+  star.onclick=async e=>{e.stopPropagation();const{id,...item}=x;item.fav=!x.fav;try{await save(id,item);render()}catch{toast('Could not save')}};
+  star.onkeydown=e=>e.stopPropagation();
+  tags.append(el('span','pill',cat));
+  const d=daysLeft(x);if(d!==null&&d<=30)tags.append(el('span','pill '+(d<0?'bad':'warn'),d<0?'Expired':d===0?'Today':d+'d left'));
+  const n=x.attachments?.length||0;
+  body.append(el('h3','',x.name),el('div','meta',[x.folder,n?`${n} file${n>1?'s':''}`:'',x.date?fmtDate(x.date):''].filter(Boolean).join(' · ')||'Personal record'),tags);
+  c.append(cover,star,body);c.onclick=()=>show(x.id);
+  c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(x.id)}};
+  return c;
+}
+$('search').oninput=$('folderFilter').onchange=$('sort').onchange=render;
+
+/* ---------- add and edit ---------- */
+$('category').replaceChildren(...Object.keys(CATS).map(c=>new Option(c,c)));
+async function save(id,item){
+  const payload=await encrypt(item);await write(r=>r.put({id,payload}));
+  const full={...item,id},i=records.findIndex(x=>x.id===id);if(i<0)records.push(full);else records[i]=full;
+}
+function openEditor(x){
+  editing=x?.id||null;$('itemForm').reset();$('editTitle').textContent=x?'Edit item':'Add vault item';
+  for(const f of['name','folder','username','secret','date','notes'])$(f).value=x?.[f]||'';
+  $('category').value=x?.category||(CATS[category]?category:'Identity');$('dateType').value=x?.dateType||'expiry';
+  $('secret').type='password';draft=[...(x?.attachments||[])];drawFiles();$('editor').classList.add('show');
+}
+function thumb(a){const i=el('img','thumb');i.alt='';i.src=URL.createObjectURL(blobOf(a));i.onload=i.onerror=()=>URL.revokeObjectURL(i.src);return i}
+function drawFiles(){$('fileList').replaceChildren(...draft.map((a,i)=>{const row=el('div','file');if(a.type?.startsWith('image/'))row.append(thumb(a));row.append(el('span','',`${a.name} · ${size(a.size||a.data.length)}`),button('small icon','x','',()=>{draft.splice(i,1);drawFiles()},'Remove '+a.name));return row}))}
+async function addFiles(files){
+  const target=draft;
+  for(const f of files){
+    if(f.size>MAX){toast(f.name+' is over 12 MB');continue}
+    const data=Array.from(new Uint8Array(await f.arrayBuffer()));
+    if(target!==draft)return;
+    target.push({name:f.name,type:f.type||'application/octet-stream',size:f.size,data});drawFiles();
+  }
+}
+$('files').onchange=async()=>{const f=[...$('files').files];$('files').value='';$('saveBtn').disabled=true;try{await addFiles(f)}finally{$('saveBtn').disabled=false}};
+const drop=$('drop');
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};drop.ondragleave=()=>drop.classList.remove('over');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');addFiles([...e.dataTransfer.files])};
+$('revealBtn').onclick=()=>$('secret').type=$('secret').type==='password'?'text':'password';
+$('genBtn').onclick=async()=>{
+  if($('secret').value&&!await ask('Replace password?','The current value will be overwritten when you save.',{yes:'Replace'}))return;
+  const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*?';let out='';
+  const limit=256-256%chars.length,one=new Uint8Array(1);
+  while(out.length<18){crypto.getRandomValues(one);if(one[0]<limit)out+=chars[one[0]%chars.length]}
+  $('secret').value=out;$('secret').type='text';
+};
+$('itemForm').onsubmit=async e=>{
+  e.preventDefault();const name=$('name').value.trim();if(!name||!key)return;
+  $('saveBtn').disabled=true;
+  const{id:_,...old}=records.find(x=>x.id===editing)||{};
+  const item={...old,name,category:$('category').value,folder:$('folder').value.trim(),username:$('username').value.trim(),secret:$('secret').value,date:$('date').value,dateType:$('dateType').value,notes:$('notes').value,attachments:draft,updated:Date.now()};
+  try{await save(editing||crypto.randomUUID(),item);navigator.storage?.persist?.().then(storageStatus).catch(()=>{});closeModal('editor');render();toast('Saved securely')}
+  catch(err){toast('Could not save. Storage may be full.')}
+  finally{$('saveBtn').disabled=false}
+};
+$('addBtn').onclick=$('emptyAdd').onclick=()=>openEditor();
+$('scanBtn').onclick=()=>$('cameraFile').click();
+$('cameraFile').onchange=async()=>{const f=$('cameraFile').files[0];$('cameraFile').value='';if(!f||!key)return;openEditor();$('name').value='Scan '+new Date().toLocaleDateString();await addFiles([f])};
+
+/* ---------- view, preview, delete ---------- */
+async function copy(v){try{await navigator.clipboard.writeText(v);toast('Copied. Clear your clipboard when done.')}catch{toast('Copy is not available here')}}
+function row(label,value,{copyable=false,secret=false}={}){
+  if(!value)return;const d=el('div','detail'),t=el('div'),s=el('strong','',secret?'••••••••':value);t.append(el('small','',label),s);d.append(t);
+  if(secret){let on=false;d.append(button('small icon','eye','',()=>{on=!on;s.textContent=on?value:'••••••••'},'Show or hide'))}
+  if(copyable)d.append(button('small icon','copy','',()=>copy(value),'Copy '+label));
+  $('viewDetails').append(d);
+}
+function show(id){
+  viewing=records.find(x=>x.id===id);if(!viewing)return;const x=viewing;
+  $('viewName').textContent=x.name;$('viewDetails').replaceChildren();
+  row('CATEGORY',x.category);row('FOLDER',x.folder);row('USERNAME / ID',x.username,{copyable:true});row('PASSWORD / PIN',x.secret,{copyable:true,secret:true});
+  if(x.date)row(x.dateType==='issue'?'ISSUE DATE':'EXPIRY DATE',fmtDate(x.date)+(daysLeft(x)===null?'':' · '+dueText(daysLeft(x))));
+  row('NOTES',x.notes);
+  for(const a of x.attachments||[]){
+    const f=el('div','file');if(a.type?.startsWith('image/'))f.append(thumb(a));f.append(el('span','',a.name));
+    if(a.type?.startsWith('image/')||a.type==='application/pdf')f.append(button('small','eye','View',()=>preview(a)));
+    f.append(button('small icon','down','',()=>download(blobOf(a),a.name),'Download '+a.name));$('viewDetails').append(f);
+  }
+  $('viewer').classList.add('show');
+}
+function download(blob,name){const a=el('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+function preview(a){
+  closeModal('preview');previewUrl=URL.createObjectURL(blobOf(a));$('previewTitle').textContent=a.name;
+  const pdf=a.type==='application/pdf',v=el(pdf?'iframe':'img');v.src=previewUrl;if(pdf)v.title=a.name;else v.alt=a.name;
+  $('previewBody').replaceChildren(v);
+  if(pdf)$('previewBody').append(el('div','sub','If the PDF stays blank on your phone, use the download button.'));
+  $('preview').classList.add('show');
+}
+function closeModal(id){$(id).classList.remove('show');if(id==='preview'){$('previewBody').replaceChildren();if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=null}if(id==='viewer')$('viewDetails').replaceChildren()}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.closest('.overlay').id));
+['viewer','preview'].forEach(id=>$(id).onclick=e=>{if(e.target===$(id))closeModal(id)});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(askDone)return askDone(null);const top=['preview','editor','viewer'].find(i=>$(i).classList.contains('show'));if(top)closeModal(top)});
+$('editItem').onclick=()=>{const x=viewing;closeModal('viewer');openEditor(x)};
+$('deleteItem').onclick=async()=>{
+  const id=viewing.id;if(!await ask('Delete this item?','The item and its attachments will be permanently removed.',{yes:'Delete'})||!key)return;
+  try{await write(r=>r.delete(id));records=records.filter(x=>x.id!==id);closeModal('viewer');render();toast('Deleted')}catch{toast('Could not delete')}
+};
+
+/* ---------- backup and restore ---------- */
+$('backupBtn').onclick=async()=>{
+  try{const bundle={format:'VAULTLY_ENCRYPTED_BACKUP',version:1,salt:b64(salt),created:new Date().toISOString(),records:await read(STORE,'getAll')};
+    download(new Blob([JSON.stringify(bundle)],{type:'application/json'}),'Vaultly-Backup-'+bundle.created.slice(0,10)+'.vault');pref.set('backup',Date.now());storageStatus();toast('Encrypted backup created')}
+  catch(err){toast('Backup failed: '+err.message)}
+};
+$('restoreBtn').onclick=$('gateRestore').onclick=()=>$('restoreFile').click();
+$('restoreFile').onchange=async()=>{
+  const file=$('restoreFile').files[0];$('restoreFile').value='';if(!file)return;
+  try{
+    const b=JSON.parse(await file.text());if(b.format!=='VAULTLY_ENCRYPTED_BACKUP'||!Array.isArray(b.records)||!b.salt)throw Error();
+    const pass=await ask('Backup password','Enter the master password used for this backup.',{password:true,yes:'Continue'});if(!pass)return;
+    const s=from64(b.salt),k=await derive(pass,s),out=[];
+    for(const r of b.records)out.push({...await decrypt(r.payload,k),id:r.id});
+    if(!await ask(`Restore ${out.length} item(s)?`,'This replaces everything currently in the vault on this device.',{yes:'Restore'}))return;
+    const check=await encrypt('vaultly',k);
+    await write((r,m)=>{r.clear();b.records.forEach(x=>r.put({id:x.id,payload:x.payload}));m.put(b64(s),'salt');m.put(check,'check')});
+    salt=s;key=k;records=out;category='All';open_();toast('Backup restored');
+  }catch{await ask('Could not restore','Check that this is a Vaultly backup and that the password is correct.')}
+};
+
+(async()=>{
+  if(!window.crypto?.subtle||!window.indexedDB)throw Error('This browser cannot encrypt here. Open the file in an up-to-date Chrome, Edge, Firefox or Safari.');
+  db=await openDB();await gate();
+})().catch(e=>{$('gateErr').textContent='Vault setup failed: '+e.message;$('unlockBtn').disabled=true});
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>
